@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Access</title>
+  <style>
+    /* Centers everything on the screen and sets a dark, modern background */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e1e2f;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Creates the stylish card holding the form */
+    .login-container {
+      background-color: #2a2a40;
+      padding: 40px 50px;
+      border-radius: 10px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      width: 100%;
+      max-width: 350px;
+      border-top: 5px solid #3498db; /* Matches the blue from the secrets page */
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 1.8em;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      color: #a0a0b5;
+      font-size: 0.9em;
+      margin-bottom: 30px;
+    }
+
+    /* Stacks the form elements vertically */
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      text-align: left;
+      font-size: 0.85em;
+      margin-bottom: 8px;
+      color: #cfcfd9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Styles the input box */
+    input[type="text"] {
+      padding: 12px 15px;
+      font-size: 1em;
+      border: 1px solid #454560;
+      border-radius: 5px;
+      background-color: #1e1e2f;
+      color: #ffffff;
+      margin-bottom: 25px;
+      transition: border-color 0.3s;
+    }
+
+    /* Adds a blue glow when the user clicks the input box */
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+
+    /* Styles the submit button */
+    input[type="submit"] {
+      background-color: #3498db;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.1s;
+    }
+
+    /* Button hover and click effects */
+    input[type="submit"]:hover {
+      background-color: #2980b9;
+    }
+
+    input[type="submit"]:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <h1>Restricted Area</h1>
+    <p class="subtitle">Enter the passphrase to view secrets.</p>
+    
+    <form action="/check" method="POST">
+      <label for="password">Passphrase</label>
+      <input type="text" id="password" name="password" placeholder="Type password here..." required autofocus>
+      <input type="submit" value="Unlock">
+    </form>
+  </div>
+</body>
+
+</html>
